@@ -1,0 +1,40 @@
+{
+  "name": "hide-and-seek",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node node_modules/vite/bin/vite.js",
+    "build": "node node_modules/vite/bin/vite.js build",
+    "typecheck": "node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+    "deploy": "node node_modules/vite/bin/vite.js build && node node_modules/wrangler/bin/wrangler.js deploy",
+    "wrangler": "node node_modules/wrangler/bin/wrangler.js",
+    "simulate": "node scripts/simulate.mjs",
+    "hash-password": "node scripts/hash-password.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "^14.14.0",
+    "maplibre-gl": "^6.20.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.70.2",
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "wrangler": "^4.170.0"
+  },
+  "allowScripts": {
+    "workerd@1.20261123.1": true,
+    "workerd@1.20261129.1": true,
+    "esbuild@0.28.2": true
+  }
+}

@@ -1,0 +1,9 @@
+node_modules
+dist
+.wrangler
+.dev.vars
+*.log
+ADMIN_PASSWORD.local.txt
+public/vendor
+.env*
+ADMIN_PASSWORD*
