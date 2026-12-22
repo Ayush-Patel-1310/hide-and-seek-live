@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hide &amp; Seek Mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+:root{
+  --bg:#05080D;--surface:#0B1220;--elev:#101B2B;--blue:#35BFFF;--cyan:#65D8FF;--glow:rgba(53,191,255,.25);
+  --text:#FFFFFF;--muted:#9AAEC2;--ok:#35D99A;--warn:#FFC15A;--err:#FF6378;--line:rgba(154,174,194,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#020407;color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.logo,.role .big,.code div,.alias-name,.countdown .n,.timer,.stat-big,.mini .v,.capture,.fs .giant,.kpi .v,.lb .r .rk,.lb .r .c{font-family:'Rajdhani','Space Grotesk',sans-serif!important}
+.num{font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.02em}
+header.page{max-width:1500px;margin:0 auto;padding:40px 24px 8px}
+header.page h1{font-size:30px;letter-spacing:-.01em}
+header.page p{color:var(--muted);margin-top:8px;max-width:760px;line-height:1.5}
+.section-title{max-width:1500px;margin:36px auto 0;padding:0 24px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+.grid{max-width:1500px;margin:0 auto;padding:18px 24px 8px;display:flex;flex-wrap:wrap;gap:34px 28px}
+figure{display:flex;flex-direction:column;gap:12px;align-items:center}
+figcaption{font-size:13px;color:var(--muted);text-align:center;max-width:300px;line-height:1.4}
+figcaption b{color:var(--text);font-weight:600;display:block;font-size:14px;margin-bottom:2px}
+
+/* phone */
+.phone{width:320px;height:693px;border-radius:44px;background:#000;padding:10px;box-shadow:0 0 0 1px #1c2635,0 30px 60px rgba(0,0,0,.6)}
+.screen{position:relative;width:100%;height:100%;border-radius:35px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:#000;z-index:20}
+.status{height:42px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 24px 0;font-size:12px;font-weight:600;z-index:15;position:relative}
+.body{flex:1;display:flex;flex-direction:column;padding:12px 20px 26px;min-height:0}
+
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+.h{font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.sub{color:var(--muted);font-size:14px;line-height:1.45}
+.btn{height:54px;border-radius:16px;border:0;font:inherit;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.btn.primary{background:var(--blue);color:#021018;box-shadow:0 8px 28px var(--glow)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.card{background:var(--elev);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;background:rgba(16,27,43,.9);border:1px solid var(--line);font-size:12px;font-weight:600;white-space:nowrap}
+.maplibregl-ctrl-attrib{background:rgba(5,8,13,.7)!important;color:#6F8399}.maplibregl-ctrl-attrib a{color:#6F8399!important}
+.maplibregl-ctrl-bottom-right{bottom:96px!important}
+.dot{width:8px;height:8px;border-radius:50%}
+.dot.ok{background:var(--ok);box-shadow:0 0 8px var(--ok)}.dot.warn{background:var(--warn)}.dot.err{background:var(--err)}
+.spacer{flex:1}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:10px}
+
+/* landing */
+.radar-hero{position:relative;width:200px;height:200px;margin:30px auto 18px}
+.radar-hero span{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(53,191,255,.35)}
+.radar-hero span:nth-child(2){inset:30px;border-color:rgba(53,191,255,.5)}
+.radar-hero span:nth-child(3){inset:60px;border-color:rgba(101,216,255,.7)}
+.radar-hero .sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(53,191,255,.35),transparent 70deg);animation:spin 3.2s linear infinite}
+.radar-hero .core{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(101,216,255,.45),0 0 24px var(--cyan)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.logo{font-family:'Rajdhani';font-weight:700;font-size:40px;letter-spacing:.06em;text-align:center;line-height:1}
+.logo i{font-style:normal;color:var(--blue)}
+
+/* role cards */
+.role{border-radius:22px;padding:20px;position:relative;overflow:hidden;border:1px solid var(--line);min-height:190px;display:flex;flex-direction:column;justify-content:flex-end}
+.role.seek{background:radial-gradient(120% 90% at 100% 0%,rgba(53,191,255,.28),transparent 60%),var(--elev);border-color:rgba(53,191,255,.5);box-shadow:0 0 0 1px rgba(53,191,255,.2),0 12px 40px rgba(53,191,255,.14)}
+.role.hide{background:radial-gradient(120% 90% at 100% 0%,rgba(154,174,194,.16),transparent 60%),var(--surface)}
+.role .big{font-family:'Rajdhani';font-weight:700;font-size:38px;letter-spacing:.08em;line-height:1}
+.role .tag{color:var(--muted);font-size:14px;margin-top:4px}
+.role svg{position:absolute;right:16px;top:16px;opacity:.9}
+
+/* code input */
+.code{display:flex;gap:8px;justify-content:center}
+.code div{width:40px;height:54px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Rajdhani';font-size:28px;font-weight:700}
+.code.bad div{border-color:rgba(255,99,120,.7);color:#ffd4da}
+.err-box{display:flex;gap:10px;background:rgba(255,99,120,.1);border:1px solid rgba(255,99,120,.35);border-radius:14px;padding:12px;font-size:14px;line-height:1.4}
+
+/* alias */
+.alias-badge{margin:28px auto 6px;width:200px;height:200px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(53,191,255,.22),transparent 70%);border:1px solid rgba(53,191,255,.45)}
+.alias-name{font-family:'Rajdhani';font-size:46px;font-weight:700;letter-spacing:.04em;line-height:1}
+
+/* lobby */
+.meter{height:6px;border-radius:9px;background:rgba(154,174,194,.15);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--blue);border-radius:9px}
+
+/* countdown */
+.countdown{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,rgba(53,191,255,.28),transparent 55%),var(--bg)}
+.countdown .n{font-family:'Rajdhani';font-size:210px;font-weight:700;line-height:.8;text-shadow:0 0 50px rgba(53,191,255,.6)}
+
+/* map screen */
+.map{position:absolute;inset:0}
+.hud-top{position:absolute;top:44px;left:12px;right:12px;z-index:10;background:rgba(8,14,24,.82);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:20px;padding:12px 14px}
+.timer{font-family:'Rajdhani';font-size:40px;font-weight:700;line-height:1;letter-spacing:.03em}
+.hud-bottom{position:absolute;left:12px;right:12px;bottom:22px;z-index:10;display:flex;flex-direction:column;gap:10px}
+.fab{position:absolute;right:14px;z-index:10;width:46px;height:46px;border-radius:14px;background:rgba(8,14,24,.88);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.event{background:rgba(8,14,24,.88);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.event .ic{width:38px;height:38px;border-radius:12px;background:rgba(53,191,255,.14);display:flex;align-items:center;justify-content:center;flex:none}
+.mk{position:relative;display:flex;flex-direction:column;align-items:center}
+.mk .p{width:16px;height:16px;border-radius:50%;background:var(--blue);border:2px solid #dff6ff;box-shadow:0 0 14px var(--blue)}
+.mk .p::after{content:"";position:absolute;left:50%;top:8px;width:16px;height:16px;margin:-8px;border-radius:50%;border:2px solid var(--blue);animation:ping 1.8s ease-out infinite}
+.mk.stale .p{background:#5d6b7a;border-color:#9AAEC2;box-shadow:none}.mk.stale .p::after{display:none}
+.mk .l{margin-top:4px;font-size:11px;font-weight:600;background:rgba(5,8,13,.82);border:1px solid var(--line);padding:2px 7px;border-radius:99px;white-space:nowrap}
+.mk.stale .l{color:var(--warn)}
+.me .p{width:20px;height:20px;background:#fff;border:4px solid var(--cyan);box-shadow:0 0 0 6px rgba(101,216,255,.25),0 0 22px var(--cyan)}
+.me .p::after{display:none}
+.me .l{background:var(--cyan);color:#021018;border:0;font-weight:700}
+.me .radar{position:absolute;left:50%;top:10px;width:90px;height:90px;margin:-45px;border-radius:50%;border:1px solid rgba(101,216,255,.6);animation:ping 2.6s ease-out infinite}
+@keyframes ping{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.8);opacity:0}}
+
+/* seeker hud */
+.seeker-bg{background:radial-gradient(90% 50% at 50% 100%,rgba(53,191,255,.16),transparent 70%),var(--bg)}
+.stat-big{font-family:'Rajdhani';font-size:110px;font-weight:700;line-height:.85;text-align:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini .v{font-family:'Rajdhani';font-size:32px;font-weight:700;line-height:1}
+.mini .k{font-size:12px;color:var(--muted);margin-top:2px}
+.capture{position:relative;width:180px;height:180px;border-radius:50%;margin:0 auto;border:0;background:radial-gradient(circle at 50% 35%,#7fe0ff,#35BFFF 55%,#1a8fd0);color:#021018;font-family:'Rajdhani';font-weight:700;font-size:30px;letter-spacing:.12em;box-shadow:0 0 0 10px rgba(53,191,255,.12),0 0 0 22px rgba(53,191,255,.06),0 0 60px rgba(53,191,255,.5)}
+
+/* fullscreen messages */
+.fs{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.fs .giant{font-family:'Rajdhani';font-weight:700;font-size:64px;line-height:.9;letter-spacing:.04em}
+.fs.ok{background:radial-gradient(circle at 50% 40%,rgba(53,217,154,.3),transparent 60%),var(--bg)}
+.fs.bad{background:radial-gradient(circle at 50% 40%,rgba(255,99,120,.32),transparent 60%),var(--bg)}
+
+/* admin */
+.tabs{display:flex;gap:6px;background:var(--surface);padding:4px;border-radius:14px}
+.tabs div{flex:1;text-align:center;font-size:13px;font-weight:600;padding:8px 0;border-radius:10px;color:var(--muted)}
+.tabs .on{background:var(--elev);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--elev);border:1px solid var(--line);border-radius:14px;padding:10px}
+.kpi .v{font-family:'Rajdhani';font-size:28px;font-weight:700;line-height:1}
+.kpi .k{font-size:11px;color:var(--muted);margin-top:3px}
+.lb{display:flex;flex-direction:column}
+.lb .r{display:grid;grid-template-columns:22px 1fr auto 40px;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.lb .r .rk{font-family:'Rajdhani';font-weight:700;color:var(--muted)}
+.lb .r .c{font-family:'Rajdhani';font-weight:700;font-size:20px;text-align:right}
+.ctrls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctrls .btn{height:46px;font-size:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;color:var(--muted)}
+.field .in{height:46px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;padding:0 12px;font-size:15px;justify-content:space-between}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper span{width:34px;height:34px;border-radius:10px;background:var(--elev);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700}
+.qr{width:110px;height:110px;border-radius:12px;background:#fff;padding:8px}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:4px;border-radius:4px;background:rgba(154,174,194,.2)}.steps i.on{background:var(--blue)}
+
+/* plan section */
+.plan{max-width:1500px;margin:0 auto;padding:10px 24px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.plan .card{padding:20px}
+.plan h3{font-size:16px;margin-bottom:10px}
+.plan table{width:100%;border-collapse:collapse;font-size:13px}
+.plan td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+.plan td:first-child{color:var(--text);font-weight:600;padding-right:10px;width:38%}
+.free{color:var(--ok)!important;font-weight:700}
+.plan ol{padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.plan ol b{color:var(--text)}
+@media (max-width:700px){.grid{justify-content:center}}
+</style>
+</head>
+<body>
+<header class="page">
+  <div class="eyebrow">Hide &amp; Seek · Design pass 1 · Mobile only</div>
+  <h1>How the app will look and flow</h1>
+  <p>Thirteen phone screens covering the full journey: joining by QR, the role split, the Hider's live tactical map, the Seeker's capture HUD, and the admin's control room. The Hider map below is a real, live map, using the same free dark tiles the app will use.</p>
+</header>
+
+<!-- ============ JOIN FLOW ============ -->
+<div class="section-title">01 · Player joining (no account, no name)</div>
+<div class="grid">
+
+<figure><div class="phone"><div class="screen"><div class="notch"></div><div class="status"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="body">
+    <div class="eyebrow" style="text-align:center">You're invited</div>
+    <div class="radar-hero"><span></span><span></span><span></span><div class="sweep"></div><div class="core"></div></div>
+    <div class="logo">HIDE <i>&amp;</i> SEEK</div>
+    <div class="card" style="margin-top:22px">
+      <div class="sub" style="font-size:12px">GAME</div>
+      <div style="font-weight:700;font-size:18px;margin-top:2px">Shivaji Park Night Hunt</div>
+      <div class="sub" style="margin-top:6px">Sat 6 Dec · 7:30 PM · Meet at Gate 2</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn primary">Join Game</button>
+  </div></div></div>
+  <figcaption><b>1 · QR landing</b>Opened by scanning the QR. Only the game name, time and meeting point.</figcaption></figure>
+
+<figure><div class="phone"><div class="screen"><div class="notch"></div><div class="status"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="body">
+    <div class="eyebrow">Step 1 of 3</div>
+    <div class="h" style="margin:6px 0 18px">Pick your side</div>
+    <div class="stack" style="gap:14px">
+      <div class="role seek">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#65D8FF" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><circle cx="11" cy="11" r="2.5" fill="#65D8FF"/></svg>
+        <div class="big">SEEKER</div><div class="tag">Find them. Capture them.</div>
+      </div>
+      <div class="role hide">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#9AAEC2" stroke-width="1.6"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><path d="M4 20L20 4"/></svg>
+        <div class="big">HIDER</div><div class="tag">Stay hidden. Stay alive.</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="sub" style="text-align:center;font-size:12px">Your QR was for Seekers, so that side is pre-selected.</div>
+  </div></div></div>
+  <figcaption><b>2 · Choose role</b>Two big thumb cards. The QR's role hint pre-selects one, but the player can still switch.</figcaption></figure>
+
+<figure><div class="phone"><div class="screen"><div class="notch"></div><div class="status"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="body">
+    <div class="row" style="color:var(--muted);font-size:14px">‹ Back</div>
+    <div class="eyebrow" style="margin-top:18px">Step 2 of 3 · Seeker</div>
+    <div class="h" style="margin:6px 0 6px">Enter the Seeker code</div>
+    <div class="sub" style="margin-bottom:22px">Your organiser shared a 6-character code with your team.</div>
+    <div class="code bad"><div>K</div><div>7</div><div>Q</div><div>2</div><div>M</div><div>X</div></div>
+    <div class="err-box" style="margin-top:16px"><span style="color:var(--err)">●</span><span>That code doesn't match this role. Check it or switch sides.</span></div>
+    <div class="spacer"></div>
+    <div class="stack"><button class="btn primary">Verify code</button><button class="btn ghost">Switch to Hider</button></div>
+  </div></div></div>
+  <figcaption><b>3 · Role code (error state)</b>One input. The error copy is the spec's wording, with a one-tap switch.</figcaption></figure>
+
+<figure><div class="phone"><div class="screen"><div class="notch"></div><div class="status"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="body" style="text-align:center">
+    <div class="eyebrow" style="margin-top:18px">Your codename</div>
+    <div class="alias-badge"><div class="sub" style="font-size:12px;letter-spacing:.2em">SEEKER</div><div class="alias-name">GABBAR</div></div>
+    <div class="sub" style="margin-top:14px;padding:0 10px">This is who you are for the whole game. Nobody sees your real name, because we never ask for it.</div>
+    <div class="spacer"></div>
+    <button class="btn primary">Continue</button>
+  </div></div></div>
+  <figcaption><b>4 · Alias reveal</b>Unique per room from the Indian film list. Falls back to "Gabbar_07" style if the list runs out.</figcaption></figure>
+
+<figure><div class="phone"><div class="screen"><div class="notch"></div><div class="status"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="body">
+    <div class="eyebrow" style="margin-top:8px">Step 3 of 3</div>
+    <div class="h" style="margin:6px 0 10px">Your live location powers the game.</div>
+    <div class="sub">Allow precise location to continue.</div>
+    <div class="stack" style="margin-top:22px">
+      <div class="card row" style="gap:12px"><span style="font-size:20px">📍</span><div class="sub" style="font-size:13px"><b style="color:#fff">Precise, only during the game.</b> Tracking stops the moment the game ends or you leave.</div></div>
+      <div class="card row" style="gap:12px"><span style="font-size:20px">🔆</span><div class="sub" style="font-size:13px"><b style="color:#fff">Keep this screen open.</b> Phones pause GPS when locked. We'll keep your screen awake.</div></div>
+      <div class="card row" style="gap:12px"><span style="font-size:20px">🛡️</span><div class="sub" style="font-size:13px"><b style="color:#fff">No history kept.</b> Only your latest position, deleted after the game.</div></div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn primary">Allow location</button>
+  </div></div></div>
+  <figcaption><b>5 · Location explainer</b>Shown before the browser prompt, as the spec asks. A "permission denied" variant explains how to re-enable it.</figcaption></figure>
+
+<figure><div class="phone"><div class="screen"><div class="notch"></div><div class="status"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="body">
+    <div class="row" style="justify-content:space-between"><span class="pill"><span class="dot ok"></span>GPS ±6 m</span><span class="pill"><span class="dot ok"></span>Connected</span></div>
+    <div style="text-align:center;margin-top:26px"><div class="sub" style="font-size:12px;letter-spacing:.2em">SEEKER</div><div class="alias-name" style="font-size:52px">GABBAR</div></div>
+    <div class="card" style="margin-top:24px">
+      <div class="row" style="justify-content:space-between"><span class="sub">Seekers</span><span class="num" style="font-size:22px">14 <span style="color:var(--muted);font-size:16px">/ 20</span></span></div>
+      <div class="meter" style="margin:8px 0 14px"><i style="width:70%"></i></div>
+      <div class="row" style="justify-content:space-between"><span class="sub">Hiders</span><span class="num" style="font-size:22px">17 <span style="color:var(--muted);font-size:16px">/ 20</span></span></div>
+      <div class="meter" style="margin-top:8px"><i style="width:85%;background:#9AAEC2"></i></div>
+    </div>
+    <div class="spacer"></div>
+    <div style="text-align:center"><div class="eyebrow">Registration open</div><div style="font-weight:700;font-size:18px;margin-top:6px">Waiting for the game to start</div><div class="sub" style="margin-top:4px">No locations are shared until it begins.</div></div>
+    <div class="spacer"></div>
+    <button class="btn ghost" style="height:44px">Leave game</button>
+  </div></div></div>
+  <figcaption><b>6 · Waiting lobby</b>Live join counts, GPS accuracy, server connection. No positions revealed.</figcaption></figure>
+</div>
+
+<!-- ============ PLAY ============ -->
+<div class="section-title">02 · In the game</div>
+<div class="grid">
+
+<figure><div class="phone"><div class="screen"><div class="notch"></div><div class="status"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="countdown"><div class="eyebrow">You are a Hider · Game starts in</div><div class="n">3</div><div style="font-weight:700;font-size:20px;letter-spacing:.1em">STAY HIDDEN</div></div>
+  </div></div>
+  <figcaption><b>7 · Countdown</b>Full-screen role reminder and animated digits (10 → 0).</figcaption></figure>
+
+<figure><div class="phone"><div class="screen" id="hiderScreen"><div class="notch"></div>
+  <div class="map" id="map"></div>
+  <div class="hud-top">
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div><div class="sub" style="font-size:11px;letter-spacing:.16em">TIME LEFT</div><div class="timer">24:18</div></div>
+      <div style="text-align:right"><div class="sub" style="font-size:11px;letter-spacing:.16em">HIDERS LEFT</div><div class="timer">12<span style="color:var(--muted);font-size:24px"> / 20</span></div></div>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-top:8px"><span class="pill"><span class="dot ok"></span>Synced 1s ago</span><span class="pill">Inside zone · 1 km</span></div>
+  </div>
+  <div class="fab" style="bottom:122px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#65D8FF" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
+  <div class="hud-bottom">
+    <div class="event"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#35BFFF" stroke-width="2"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z" opacity=".4"/><circle cx="12" cy="12" r="4"/></svg></div>
+      <div><div style="font-weight:700;font-size:14px">2 Seekers within 150 m</div><div class="sub" style="font-size:12px">Mogambo is moving towards you</div></div></div>
+  </div>
+  </div></div>
+  <figcaption><b>8 · Hider tactical map (live)</b>Real OpenFreeMap tiles, recoloured to navy. You in white/cyan, Seekers in electric blue, a stale Seeker greyed out in amber, the cyan play circle. Other Hiders are never sent.</figcaption></figure>
+
+<figure><div class="phone"><div class="screen seeker-bg"><div class="notch"></div><div class="status"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="body" style="padding-top:6px">
+    <div class="row" style="justify-content:space-between"><div><div class="sub" style="font-size:11px;letter-spacing:.16em">SEEKER</div><div style="font-weight:700;font-size:18px">GABBAR</div></div><div style="text-align:right"><div class="sub" style="font-size:11px;letter-spacing:.16em">TIME LEFT</div><div class="timer" style="font-size:30px">24:18</div></div></div>
+    <div style="margin-top:18px"><div class="sub" style="text-align:center;font-size:12px;letter-spacing:.2em">YOUR CAPTURES</div><div class="stat-big">3</div></div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card mini"><div class="v">12</div><div class="k">Hiders remaining</div></div>
+      <div class="card mini"><div class="v">8</div><div class="k">Captured by all</div></div>
+    </div>
+    <div class="spacer"></div>
+    <button class="capture">CAPTURE</button>
+    <div class="sub" style="text-align:center;font-size:12px;margin-top:14px">Tap when you're next to a Hider. Captures the nearest one within 10 m.</div>
+    <div class="row" style="justify-content:center;gap:8px;margin-top:12px"><span class="pill"><span class="dot ok"></span>GPS ±5 m</span><span class="pill"><span class="dot ok"></span>Live</span></div>
+  </div></div></div>
+  <figcaption><b>9 · Seeker capture HUD</b>No map, ever. Big counters and one huge thumb button. The server decides the capture.</figcaption></figure>
+
+<figure><div class="phone"><div class="screen"><div class="notch"></div><div class="status"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="fs ok"><div class="eyebrow" style="color:var(--ok)">Capture confirmed</div><div class="giant" style="margin:14px 0">GOT<br>KATTAPPA</div><div class="sub">4.2 m away · Your captures: <b style="color:#fff">4</b></div></div>
+  </div></div>
+  <figcaption><b>10a · Capture success (Seeker)</b>A miss shows the reason instead: "No Hider within 10 m" or "GPS too weak, step into the open".</figcaption></figure>
+
+<figure><div class="phone"><div class="screen"><div class="notch"></div><div class="status"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="fs bad"><div class="eyebrow" style="color:var(--err)">You've been found</div><div class="giant" style="margin:14px 0">CAPTURED</div><div class="sub">by <b style="color:#fff">Gabbar</b> at 19:52 · You survived 17 min</div>
+  <div class="spacer"></div><button class="btn ghost" style="margin-top:40px">Watch the results</button></div>
+  </div></div>
+  <figcaption><b>10b · Captured (Hider)</b>Full-screen elimination. Location tracking stops for this player.</figcaption></figure>
+</div>
+
+<!-- ============ ADMIN ============ -->
+<div class="section-title">03 · Admin (works on the phone too)</div>
+<div class="grid">
+
+<figure><div class="phone"><div class="screen"><div class="notch"></div><div class="status"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="body" style="padding-top:4px">
+    <div class="row" style="justify-content:space-between"><div class="h" style="font-size:20px">New game</div><span class="sub">Step 4 of 4</span></div>
+    <div class="steps" style="margin:10px 0 14px"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <div class="card" style="padding:12px;margin-bottom:10px">
+      <div class="row" style="gap:12px">
+        <svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges"><rect width="21" height="21" fill="#fff"/><path fill="#05080D" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h3v1H9zM8 5h2v3H8zM11 6h2v2h-2zM0 8h2v1H0zM3 9h3v2H3zM8 9h4v1H8zM13 8h3v2h-3zM17 9h4v1h-4zM9 11h2v3H9zM12 12h3v2h-3zM16 11h2v3h-2zM19 12h2v2h-2zM8 15h3v1H8zM12 16h2v3h-2zM15 15h3v1h-3zM17 17h4v1h-4zM9 18h2v3H9zM15 19h4v2h-4z"/></svg>
+        <div style="flex:1"><div class="eyebrow">Seeker invite</div><div class="num" style="font-size:26px;margin-top:4px">K7Q2MP</div><div class="row" style="gap:6px;margin-top:8px"><span class="pill">Copy</span><span class="pill">Download</span></div></div>
+      </div>
+    </div>
+    <div class="card" style="padding:12px">
+      <div class="row" style="gap:12px">
+        <svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges"><rect width="21" height="21" fill="#fff"/><path fill="#05080D" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM9 0h2v1H9zM8 2h1v3H8zM10 4h3v1h-3zM11 6h1v2h-1zM0 9h3v1H0zM4 8h3v2H4zM8 10h2v2H8zM12 9h2v1h-2zM15 8h2v3h-2zM18 10h3v1h-3zM10 13h3v1h-3zM14 12h1v3h-1zM17 13h2v2h-2zM8 16h2v2H8zM11 15h2v1h-2zM13 17h3v1h-3zM18 16h3v2h-3zM9 19h3v2H9zM14 19h2v2h-2z"/></svg>
+        <div style="flex:1"><div class="eyebrow" style="color:#c9d6e3">Hider invite</div><div class="num" style="font-size:26px;margin-top:4px">R4WN8C</div><div class="row" style="gap:6px;margin-top:8px"><span class="pill">Copy</span><span class="pill">Download</span></div></div>
+      </div>
+    </div>
+    <div class="sub" style="font-size:12px;margin-top:12px;line-height:1.45">QR codes never change. Regenerating a code kills the old one but keeps the QR. Codes are shown once, then stored only as hashes.</div>
+    <div class="spacer"></div>
+    <button class="btn primary">Open registration</button>
+  </div></div></div>
+  <figcaption><b>11 · Create game: QR + codes</b>Steps 1–3 before this: details, capacity steppers (20+20, max 25+25), rules (zone, 10 m capture radius, duration).</figcaption></figure>
+
+<figure><div class="phone"><div class="screen"><div class="notch"></div><div class="status"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="body" style="padding-top:4px">
+    <div class="row" style="justify-content:space-between"><div><div class="eyebrow" style="color:var(--ok)">● Live</div><div style="font-weight:700;font-size:17px">Shivaji Park Night Hunt</div></div><div class="timer" style="font-size:30px">24:18</div></div>
+    <div class="kpis" style="margin-top:12px">
+      <div class="kpi"><div class="v">40</div><div class="k">Players</div></div>
+      <div class="kpi"><div class="v">12</div><div class="k">Hiders left</div></div>
+      <div class="kpi"><div class="v" style="color:var(--warn)">2</div><div class="k">Disconnected</div></div>
+    </div>
+    <div class="tabs" style="margin:12px 0 4px"><div class="on">Seekers</div><div>Hiders</div><div>Log</div></div>
+    <div class="lb">
+      <div class="r"><span class="rk">1</span><span>Gabbar</span><span class="dot ok"></span><span class="c">4</span></div>
+      <div class="r"><span class="rk">2</span><span>Mogambo</span><span class="dot ok"></span><span class="c">3</span></div>
+      <div class="r"><span class="rk">3</span><span>Pushpa</span><span class="dot warn"></span><span class="c">2</span></div>
+      <div class="r"><span class="rk">4</span><span>Don</span><span class="dot ok"></span><span class="c">1</span></div>
+      <div class="r"><span class="rk">5</span><span>Raavan</span><span class="dot err"></span><span class="c">0</span></div>
+    </div>
+    <div class="spacer"></div>
+    <div class="ctrls"><button class="btn ghost">Pause</button><button class="btn" style="background:rgba(255,99,120,.14);color:var(--err);border:1px solid rgba(255,99,120,.4)">End game</button></div>
+  </div></div></div>
+  <figcaption><b>12 · Admin live control</b>KPIs, leaderboard by captures, Hider status, capture log. Tap a row to remove, mark captured, or reverse a capture (audited).</figcaption></figure>
+
+<figure><div class="phone"><div class="screen"><div class="notch"></div><div class="status"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="body" style="padding-top:8px">
+    <div style="text-align:center;padding:14px 0 18px;background:radial-gradient(circle at 50% 30%,rgba(53,191,255,.25),transparent 65%)"><div class="eyebrow">Game over · 30:00</div><div class="giant num" style="font-size:52px;line-height:.95;margin-top:8px">HIDERS<br>WIN</div><div class="sub" style="margin-top:6px">5 Hiders survived the clock</div></div>
+    <div class="grid2"><div class="card mini"><div class="v">15</div><div class="k">Captured</div></div><div class="card mini"><div class="v">5</div><div class="k">Survived</div></div></div>
+    <div class="card" style="margin-top:10px;display:flex;align-items:center;gap:12px;border-color:rgba(53,191,255,.45)"><span style="font-size:26px">🏆</span><div><div class="sub" style="font-size:12px">Top Seeker</div><div style="font-weight:700">Gabbar · 5 captures</div></div></div>
+    <div class="lb" style="margin-top:6px">
+      <div class="r"><span class="rk">2</span><span>Mogambo</span><span></span><span class="c">4</span></div>
+      <div class="r"><span class="rk">3</span><span>Pushpa</span><span></span><span class="c">3</span></div>
+    </div>
+    <div class="spacer"></div>
+    <div class="card" style="padding:12px;text-align:center"><span class="sub">You (Kattappa): </span><b>Captured at 19:52</b></div>
+  </div></div></div>
+  <figcaption><b>13 · Results</b>Winning side, survivors, top Seeker, leaderboard, your own result. "Ended by admin" if stopped early.</figcaption></figure>
+</div>
+
+<!-- ============ PLAN ============ -->
+<div class="section-title">04 · Free stack and build plan</div>
+<div class="plan">
+  <div class="card"><h3>Everything free, no subscription</h3>
+    <table>
+      <tr><td>Map tiles</td><td>OpenFreeMap (dark style), no API key, no sign-up, no usage cap · <span class="free">₹0</span></td></tr>
+      <tr><td>Map renderer</td><td>MapLibre GL JS, open source · <span class="free">₹0</span></td></tr>
+      <tr><td>GPS / location</td><td>Phone's own GPS through the browser Geolocation API · <span class="free">₹0</span></td></tr>
+      <tr><td>Distance check</td><td>Haversine formula on our server, no API call · <span class="free">₹0</span></td></tr>
+      <tr><td>Server + live sync</td><td>Cloudflare Workers + Durable Objects (WebSockets), Free plan, on your existing account · <span class="free">₹0</span></td></tr>
+      <tr><td>Database</td><td>Durable Object built-in SQLite, Free plan · <span class="free">₹0</span></td></tr>
+      <tr><td>QR codes</td><td>Generated in the browser (open-source library) · <span class="free">₹0</span></td></tr>
+      <tr><td>Hosting + HTTPS</td><td>Cloudflare workers.dev URL · <span class="free">₹0</span></td></tr>
+    </table>
+  </div>
+  <div class="card"><h3>About close-range accuracy</h3>
+    <ol style="list-style:none;padding:0">
+      <li>The map only <b>draws</b> positions. Accuracy comes from the <b>phone's GPS chip</b>, the same for Google Maps or any paid API.</li>
+      <li style="margin-top:8px">Open sky: about <b>3–5 m</b>. Near buildings or trees: <b>10–20 m</b>. A paid map API cannot improve this.</li>
+      <li style="margin-top:8px">So the default capture radius is <b>10 m</b> (admin can set 5–25 m), and the server rejects readings older than 5 s or with accuracy worse than 25 m.</li>
+      <li style="margin-top:8px">Every screen shows the live <b>±m accuracy</b> so players know when to step into the open.</li>
+    </ol>
+  </div>
+  <div class="card"><h3>Build order (today)</h3>
+    <ol>
+      <li><b>Foundation</b> · Vite + React + TS + Tailwind, Worker, design tokens, admin login, room create/edit, codes + QR</li>
+      <li><b>Player entry</b> · QR route, role pick, code check, aliases, session, location permission, lobby</li>
+      <li><b>Game engine</b> · Room Durable Object, WebSockets, lifecycle, 3 s snapshots, role filtering, capture validation</li>
+      <li><b>Player UI</b> · Hider map with smooth markers, Seeker HUD, countdown, capture screens</li>
+      <li><b>Admin live</b> · KPIs, leaderboard, Hider list, capture log, interventions, results</li>
+      <li><b>Hardening</b> · 40-player simulator, race test for double capture, deploy to a public HTTPS link</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+(async function(){
+  const center=[72.8383,19.0270]; // Shivaji Park, Mumbai (demo only)
+  const res=await fetch('https://tiles.openfreemap.org/styles/dark');const style=await res.json();
+  for(const l of style.layers){
+    const id=l.id; const p=l.paint||(l.paint={});
+    if(l.type==='background') p['background-color']='#070C14';
+    else if(/water/.test(id)&&l.type==='fill') p['fill-color']='#0A1A2C';
+    else if(/park|landcover|landuse/.test(id)&&l.type==='fill'){p['fill-color']='#0B1F22';p['fill-opacity']=0.9}
+    else if(/building/.test(id)&&l.type==='fill'){p['fill-color']='#0E1726'}
+    else if(l.type==='line'&&/road|highway|street|path|bridge|tunnel/.test(id)){p['line-color']='#22344B'}
+    else if(l.type==='symbol'){p['text-color']='#6F8399';p['text-halo-color']='#05080D'}
+  }
+  const map=new maplibregl.Map({container:'map',style,center,zoom:15.7,attributionControl:{compact:true},interactive:true});
+  function circle(c,r){const pts=[],n=96,lat=c[1]*Math.PI/180;for(let i=0;i<=n;i++){const a=i/n*2*Math.PI;pts.push([c[0]+r/(111320*Math.cos(lat))*Math.cos(a),c[1]+r/110540*Math.sin(a)])}return{type:'Feature',geometry:{type:'Polygon',coordinates:[pts]}}}
+  map.on('load',()=>{
+    map.addSource('zone',{type:'geojson',data:circle([72.8389,19.0272],330)});
+    map.addLayer({id:'zone-fill',type:'fill',source:'zone',paint:{'fill-color':'#35BFFF','fill-opacity':0.06}});
+    map.addLayer({id:'zone-line',type:'line',source:'zone',paint:{'line-color':'#65D8FF','line-width':2,'line-opacity':.9}});
+    const mk=(html,ll)=>{const el=document.createElement('div');el.innerHTML=html;new maplibregl.Marker({element:el.firstElementChild,anchor:'top'}).setLngLat(ll).addTo(map)};
+    mk('<div class="mk me"><div class="radar"></div><div class="p"></div><div class="l">YOU</div></div>',[72.8383,19.0266]);
+    const seekers=[['Mogambo',[72.8395,19.0279]],['Gabbar',[72.8371,19.0281]],['Pushpa',[72.8399,19.0258]]];
+    seekers.forEach(([n,ll])=>mk(`<div class="mk"><div class="p"></div><div class="l">${n}</div></div>`,ll));
+    mk('<div class="mk stale"><div class="p"></div><div class="l">Don · 18s</div></div>',[72.8366,19.0262]);
+  });
+})();
+</script>
+</body>
+</html>
